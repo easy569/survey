@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>命定水餃二選一｜韭黃鮮肉 vs 韭黃蝦仁</title>
+    <!-- 引入 Google Fonts  Noto Sans TC 讓中文字體更溫潤 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* === CSS 變數與基礎設定 === */
+        :root {
+            --bg-cream: #FDF8F2;
+            --bg-card: #FFFFFF;
+            --text-dark: #3B302A;
+            --text-muted: #7C6E65;
+            --pork-color: #D96B27;      /* 韭黃鮮肉代表色：暖橘褐 */
+            --pork-light: #FCECE1;
+            --shrimp-color: #E89B00;    /* 韭黃蝦仁代表色：鮮黃橙 */
+            --shrimp-light: #FFF6DC;
+            --accent-red: #D64545;
+            --shadow-soft: 0 12px 32px rgba(59, 48, 42, 0.08);
+            --shadow-hover: 0 16px 40px rgba(59, 48, 42, 0.14);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: radial-gradient(#EADFD3 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* === 主容器 === */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            padding: 32px 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(217, 107, 39, 0.12);
+        }
+
+        /* 頂部裝飾條 */
+        .app-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--pork-color), var(--shrimp-color));
+        }
+
+        /* === 視圖切換控制 === */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* === 首頁樣式 === */
+        .badge {
+            display: inline-block;
+            background: var(--pork-light);
+            color: var(--pork-color);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 14px;
+            letter-spacing: 0.05em;
+        }
+
+        .title {
+            font-size: 1.75rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        /* 水餃 VS 視覺區 */
+        .vs-showcase {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .dumpling-card-mini {
+            flex: 1;
+            background: var(--bg-cream);
+            border-radius: var(--radius-md);
+            padding: 16px 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .dumpling-card-mini:hover {
+            transform: translateY(-4px);
+        }
+
+        .dumpling-card-mini.pork {
+            border-color: rgba(217, 107, 39, 0.25);
+            background: var(--pork-light);
+        }
+
+        .dumpling-card-mini.shrimp {
+            border-color: rgba(232, 155, 0, 0.3);
+            background: var(--shrimp-light);
+        }
+
+        .dumpling-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 8px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dumpling-card-mini.shrimp .dumpling-icon {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .dumpling-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .dumpling-tag {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .vs-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--text-dark);
+            color: #FFF;
+            font-size: 0.8rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* === 按鈕樣式 === */
+        .btn {
+            width: 100%;
+            padding: 15px 24px;
+            border: none;
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pork-color), #E8823A);
+            color: #FFF;
+            box-shadow: 0 8px 20px rgba(217, 107, 39, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 24px rgba(217, 107, 39, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            border: 1.5px solid #E2D5C8;
+        }
+
+        .btn-secondary:hover {
+            background: #F4EAE0;
+            border-color: #D2C1B0;
+        }
+
+        /* === 測驗頁樣式 === */
+        .progress-bar-wrap {
+            width: 100%;
+            height: 8px;
+            background: #F0E6DC;
+            border-radius: var(--radius-pill);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pork-color), var(--shrimp-color));
+            border-radius: var(--radius-pill);
+            transition: width 0.4s ease;
+        }
+
+        .question-meta {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--pork-color);
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background: var(--bg-cream);
+            border: 2px solid #EDE2D7;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .option-btn:hover {
+            border-color: var(--pork-color);
+            background: #FFF;
+            transform: translateX(4px);
+            box-shadow: 0 6px 16px rgba(59, 48, 42, 0.06);
+        }
+
+        .option-emoji {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .option-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .option-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .option-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* === 命運拉霸機 / 轉盤頁 === */
+        .slot-container {
+            background: var(--bg-cream);
+            border: 3px solid var(--text-dark);
+            border-radius: var(--radius-md);
+            padding: 24px 16px;
+            margin: 20px 0 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slot-window {
+            height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            transition: transform 0.1s ease;
+        }
+
+        .slot-window.spinning {
+            filter: blur(1px);
+            transform: scale(0.95);
+        }
+
+        /* === 結果頁樣式 === */
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .result-pork .result-badge {
+            background: var(--pork-light);
+            color: var(--pork-color);
+        }
+
+        .result-shrimp .result-badge {
+            background: var(--shrimp-light);
+            color: #B57900;
+        }
+
+        .result-visual {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .result-pork .result-visual {
+            background: var(--pork-light);
+            box-shadow: 0 12px 24px rgba(217, 107, 39, 0.2);
+        }
+
+        .result-shrimp .result-visual {
+            background: var(--shrimp-light);
+            box-shadow: 0 12px 24px rgba(232, 155, 0, 0.25);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-title {
+            font-size: 1.85rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .result-en {
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .result-desc-box {
+            background: var(--bg-cream);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 20px;
+            text-align: left;
+            line-height: 1.65;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+
+        .match-meter {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #DCD0C4;
+        }
+
+        .match-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .match-bar {
+            height: 10px;
+            background: #EAE0D5;
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .match-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: var(--radius-pill);
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .result-pork .match-fill {
+            background: linear-gradient(90deg, #F09859, var(--pork-color));
+        }
+
+        .result-shrimp .match-fill {
+            background: linear-gradient(90deg, #FFD15C, var(--shrimp-color));
+        }
+
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* === 訂購表單樣式 === */
+        .order-form {
+            background: var(--bg-cream);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: left;
+            border: 1.5px solid #EAE0D5;
+        }
+
+        .form-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #DCD0C4;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background: #FFF;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--pork-color);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #2E8B57, #3CB371);
+            color: #FFF;
+            box-shadow: 0 6px 16px rgba(46, 139, 87, 0.25);
+            margin-top: 6px;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 8px 20px rgba(46, 139, 87, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:disabled {
+            background: #A0AEC0;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* === Toast 提示訊息 === */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--text-dark);
+            color: #FFF;
+            padding: 12px 24px;
+            border-radius: var(--radius-pill);
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 簡易彩帶粒子容器 */
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 50;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="confetti-container"></div>
+
+    <main class="app-container">
+        <!-- 畫面 1：首頁 -->
+        <section id="screen-start" class="screen active">
+            <span class="badge">純手工鮮豬肉餃子</span>
+            <h1 class="title">今天想吃哪一顆？</h1>
+            <p class="subtitle">在經典的「韭黃鮮肉」與海味滿滿的「韭黃蝦仁」之間猶豫不決嗎？花 15 秒讓味蕾直覺幫你決定！</p>
+
+            <div class="vs-showcase">
+                <!-- 韭黃鮮肉 -->
+                <div class="dumpling-card-mini pork">
+                    <svg class="dumpling-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 66C18 42 36 22 50 22C64 22 82 42 82 66C82 78 68 82 50 82C32 82 18 78 18 66Z" fill="#FFF2DC" stroke="#D96B27" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M32 34C38 28 45 36 50 28C55 36 62 28 68 34" stroke="#D96B27" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M36 56C44 50 56 50 64 56C64 66 56 72 50 72C44 72 36 66 36 56Z" fill="#E89D72" opacity="0.6"/>
+                        <rect x="44" y="54" width="6" height="12" rx="3" transform="rotate(-15 44 54)" fill="#E6C25A"/>
+                        <rect x="54" y="55" width="6" height="11" rx="3" transform="rotate(20 54 55)" fill="#E6C25A"/>
+                    </svg>
+                    <div class="dumpling-name">韭黃鮮肉</div>
+                    <div class="dumpling-tag">經典爆汁</div>
+                </div>
+
+                <div class="vs-circle">VS</div>
+
+                <!-- 韭黃蝦仁 -->
+                <div class="dumpling-card-mini shrimp">
+                    <svg class="dumpling-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 66C18 42 36 22 50 22C64 22 82 42 82 66C82 78 68 82 50 82C32 82 18 78 18 66Z" fill="#FFF9E6" stroke="#E89B00" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M32 34C38 28 45 36 50 28C55 36 62 28 68 34" stroke="#E89B00" stroke-width="4" stroke-linecap="round"/>
+                        <!-- 可愛蝦仁 -->
+                        <path d="M38 62C34 52 46 44 56 48C64 52 64 64 56 68C50 71 42 68 38 62Z" fill="#FF7F50"/>
+                        <path d="M56 68L65 73L60 63" fill="#FF6347"/>
+                        <path d="M46 50C49 54 49 58 46 62" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M53 52C55 56 55 60 53 64" stroke="#FFF" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div class="dumpling-name">韭黃蝦仁</div>
+                    <div class="dumpling-tag">彈牙鮮甜</div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-start-quiz">
+                <span>🥟</span> 開始 3 題味蕾測驗
+            </button>
+            <button class="btn btn-secondary" id="btn-start-slot">
+                <span>🎲</span> 選擇困難？交給命運拉霸！
+            </button>
+        </section>
+
+        <!-- 畫面 2：測驗題 -->
+        <section id="screen-quiz" class="screen">
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <div class="question-meta" id="question-meta">第 1 題 / 共 3 題</div>
+            <h2 class="question-text" id="question-text">題目載入中...</h2>
+            <div class="options-list" id="options-list"></div>
+        </section>
+
+        <!-- 畫面 3：命運拉霸機 -->
+        <section id="screen-slot" class="screen">
+            <span class="badge" style="background: var(--shrimp-light); color: #B57900;">命運轉盤</span>
+            <h2 class="title">閉上眼，按下開關！</h2>
+            <p class="subtitle">讓宇宙的美味能量，幫你選出今天最適合下鍋的那一包。</p>
+
+            <div class="slot-container">
+                <div class="slot-window" id="slot-window">
+                    <span>🥟 準備開抽 🦐</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-spin-now">
+                <span>✨</span> 啟動命運拉霸
+            </button>
+            <button class="btn btn-secondary" id="btn-back-home">
+                返回首頁
+            </button>
+        </section>
+
+        <!-- 畫面 4：結果頁 -->
+        <section id="screen-result" class="screen">
+            <div class="result-header">
+                <div class="result-badge" id="result-badge">你的命定水餃是</div>
+                <div class="result-visual" id="result-visual">
+                    <!-- JS 動態填入 SVG -->
+                </div>
+                <h2 class="result-title" id="result-title">韭黃鮮肉水餃</h2>
+                <div class="result-en" id="result-en">YELLOW LEEK & PORK</div>
+            </div>
+
+            <div class="result-desc-box">
+                <p id="result-desc">描述文字</p>
+                <div class="match-meter">
+                    <div class="match-label">
+                        <span>今日味蕾契合度</span>
+                        <span id="match-percent">95%</span>
+                    </div>
+                    <div class="match-bar">
+                        <div class="match-fill" id="match-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 寫入 Google 試算表的簡易表單 -->
+            <form id="order-form" class="order-form">
+                <div class="form-title">📝 記下你的命定口味，直接登記！</div>
+                <div class="form-group">
+                    <label class="form-label" for="user-name">你的稱呼 *</label>
+                    <input type="text" id="user-name" class="form-input" placeholder="例如：王小明" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="user-contact">聯絡方式（手機或 LINE ID） *</label>
+                    <input type="text" id="user-contact" class="form-input" placeholder="方便老闆聯絡你" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="user-note">備註（例如：想訂 2 包）</label>
+                    <input type="text" id="user-note" class="form-input" placeholder="選填">
+                </div>
+                <button type="submit" class="btn btn-submit" id="btn-submit-form">
+                    <span>🚀</span> 送出登記至試算表
+                </button>
+            </form>
+
+            <div class="action-group">
+                <button class="btn btn-primary" id="btn-share">
+                    <span>📋</span> 複製推薦結果給老闆／朋友
+                </button>
+                <button class="btn btn-secondary" id="btn-restart">
+                    <span>🔄</span> 再玩一次
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 自訂 Toast 提示 -->
+    <div id="toast" class="toast">已複製結果！</div>
+
+    <script>
+        // === 題庫資料 ===
+        const quizQuestions = [
+            {
+                text: "現在肚子咕嚕咕嚕叫，你最渴望哪一種口感？",
+                options: [
+                    {
+                        emoji: "🍖",
+                        title: "紮實飽滿、肉汁四溢",
+                        desc: "咬下去滿口鮮甜豬肉香，溫潤超滿足",
+                        type: "pork"
+                    },
+                    {
+                        emoji: "🦐",
+                        title: "爽脆彈牙、層次豐富",
+                        desc: "想吃到整隻鮮蝦 Q 彈的咀嚼驚喜",
+                        type: "shrimp"
+                    }
+                ]
+            },
+            {
+                text: "今天的你，想給自己的餐桌來點什麼氛圍？",
+                options: [
+                    {
+                        emoji: "🏡",
+                        title: "溫暖療癒的家常經典",
+                        desc: "不需要太多華麗，純粹的韭黃配溫體豬最對味",
+                        type: "pork"
+                    },
+                    {
+                        emoji: "✨",
+                        title: "稍微奢華的犒賞時刻",
+                        desc: "辛苦了一天，值得來點鮮甜海味寵愛自己",
+                        type: "shrimp"
+                    }
+                ]
+            },
+            {
+                text: "如果可以搭配一種醬料，你會先選？",
+                options: [
+                    {
+                        emoji: "🧄",
+                        title: "蒜泥醬油＋一點辣油",
+                        desc: "重口味超開胃，完美襯托肉餡的甜",
+                        type: "pork"
+                    },
+                    {
+                        emoji: "🍶",
+                        title: "微酸白醋／直接吃原味",
+                        desc: "清爽不搶味，最能吃出食材的鮮甜",
+                        type: "shrimp"
+                    }
+                ]
+            }
+        ];
+
+        // === 結果資料 ===
+        const resultsData = {
+            pork: {
+                className: "result-pork",
+                badge: "🏆 經典控首選｜今日命定",
+                title: "韭黃鮮肉水餃",
+                en: "Yellow Leek & Pork Dumpling",
+                desc: "你今天需要的是最溫柔療癒的滿足感！我們嚴選鮮甜韭黃搭配黃金比例鮮豬肉，皮薄餡多、一咬下去鮮美湯汁立刻在嘴裡化開。簡單沾點醬油或單吃，就是最幸福的滋味！",
+                svg: `<svg width="78" height="78" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 66C16 40 35 20 50 20C65 20 84 40 84 66C84 80 68 84 50 84C32 84 16 80 16 66Z" fill="#FFF2DC" stroke="#D96B27" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M30 33C37 26 45 36 50 27C55 36 63 26 70 33" stroke="#D96B27" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M34 55C43 48 57 48 66 55C66 67 57 74 50 74C43 74 34 67 34 55Z" fill="#E89D72" opacity="0.65"/>
+                        <rect x="42" y="53" width="7" height="14" rx="3.5" transform="rotate(-15 42 53)" fill="#E6C25A"/>
+                        <rect x="54" y="54" width="7" height="13" rx="3.5" transform="rotate(20 54 54)" fill="#E6C25A"/>
+                      </svg>`
+            },
+            shrimp: {
+                className: "result-shrimp",
+                badge: "👑 海味控首選｜今日命定",
+                title: "韭黃蝦仁水餃",
+                en: "Yellow Leek & Shrimp Dumpling",
+                desc: "今天最適合用鮮甜海味來犒賞自己！淡雅清香的韭黃遇上整隻飽滿彈牙的鮮甜蝦仁，每一口都能吃到卡滋脆口與鮮美肉汁的雙重享受，不沾醬就鮮到讓人忍不住一顆接一顆！",
+                svg: `<svg width="78" height="78" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 66C16 40 35 20 50 20C65 20 84 40 84 66C84 80 68 84 50 84C32 84 16 80 16 66Z" fill="#FFF9E6" stroke="#E89B00" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M30 33C37 26 45 36 50 27C55 36 63 26 70 33" stroke="#E89B00" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M37 63C32 51 45 42 57 47C66 51 66 64 57 69C50 72 41 69 37 63Z" fill="#FF7F50"/>
+                        <path d="M57 69L67 74L62 63" fill="#FF6347"/>
+                        <path d="M46 49C49 54 49 58 46 63" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M54 51C56 56 56 60 54 65" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/>
+                      </svg>`
+            }
+        };
+
+        // === 狀態變數 ===
+        let currentQuestionIndex = 0;
+        let scores = { pork: 0, shrimp: 0 };
+        let currentResultKey = "pork";
+        let currentMatchPercent = 95;
+        let isSpinning = false;
+
+        // 已更新為您的 Google Apps Script 網頁應用程式網址
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyNGu10zH5-TFCi3PNqP3zFv8Ne7uRiG1c1RW0tv_Kcfyt7H7nhGzk1V3bqQDVcjvZ3/exec";
+
+        // === DOM 元素 ===
+        const screens = {
+            start: document.getElementById('screen-start'),
+            quiz: document.getElementById('screen-quiz'),
+            slot: document.getElementById('screen-slot'),
+            result: document.getElementById('screen-result')
+        };
+
+        const progressFill = document.getElementById('progress-fill');
+        const questionMeta = document.getElementById('question-meta');
+        const questionText = document.getElementById('question-text');
+        const optionsList = document.getElementById('options-list');
+        const slotWindow = document.getElementById('slot-window');
+        const btnSpinNow = document.getElementById('btn-spin-now');
+        const toastEl = document.getElementById('toast');
+
+        // === 工具函式：切換畫面 ===
+        function showScreen(name) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            screens[name].classList.add('active');
+        }
+
+        // === 工具函式：顯示 Toast ===
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2200);
+        }
+
+        // === 彩帶慶祝動畫 ===
+        function launchConfetti(colorMain) {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
+            const colors = [colorMain, '#FFD15C', '#FF7F50', '#FFF2DC', '#3B302A'];
+
+            for (let i = 0; i < 40; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti');
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = '-15px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = (Math.random() * 8 + 6) + 'px';
+                piece.style.height = (Math.random() * 8 + 6) + 'px';
+                piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                piece.style.animationDelay = (Math.random() * 0.4) + 's';
+                container.appendChild(piece);
+            }
+            setTimeout(() => { container.innerHTML = ''; }, 4000);
+        }
+
+        // === 測驗邏輯 ===
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            scores = { pork: 0, shrimp: 0 };
+            renderQuestion();
+            showScreen('quiz');
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            const progress = (currentQuestionIndex / quizQuestions.length) * 100;
+            progressFill.style.width = progress + '%';
+            questionMeta.textContent = `第 ${currentQuestionIndex + 1} 題 / 共 ${quizQuestions.length} 題`;
+            questionText.textContent = q.text;
+
+            optionsList.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `
+                    <div class="option-emoji">${opt.emoji}</div>
+                    <div class="option-content">
+                        <span class="option-title">${opt.title}</span>
+                        <span class="option-desc">${opt.desc}</span>
+                    </div>
+                `;
+                btn.addEventListener('click', () => handleAnswer(opt.type));
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(type) {
+            scores[type]++;
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                progressFill.style.width = '100%';
+                const winner = scores.pork >= scores.shrimp ? 'pork' : 'shrimp';
+                // 依據票數計算契合度（2:1 為 88%，3:0 為 98%）
+                const maxScore = Math.max(scores.pork, scores.shrimp);
+                const percent = maxScore === 3 ? 98 : 88;
+                setTimeout(() => showResult(winner, percent), 250);
+            }
+        }
+
+        // === 拉霸機邏輯 ===
+        function startSlot() {
+            if (isSpinning) return;
+            isSpinning = true;
+            btnSpinNow.disabled = true;
+            btnSpinNow.style.opacity = '0.7';
+            slotWindow.classList.add('spinning');
+
+            const items = [
+                '🥟 韭黃鮮肉',
+                '🦐 韭黃蝦仁',
+                '🥟 爆汁鮮肉',
+                '🦐 彈牙蝦仁'
+            ];
+
+            let count = 0;
+            const totalSpins = 22;
+            const interval = setInterval(() => {
+                slotWindow.innerHTML = `<span>${items[count % items.length]}</span>`;
+                count++;
+                if (count >= totalSpins) {
+                    clearInterval(interval);
+                    slotWindow.classList.remove('spinning');
+                    isSpinning = false;
+                    btnSpinNow.disabled = false;
+                    btnSpinNow.style.opacity = '1';
+
+                    const winner = Math.random() < 0.5 ? 'pork' : 'shrimp';
+                    const winnerText = winner === 'pork' ? '🥟 韭黃鮮肉！' : '🦐 韭黃蝦仁！';
+                    slotWindow.innerHTML = `<span>${winnerText}</span>`;
+
+                    setTimeout(() => showResult(winner, 95), 600);
+                }
+            }, 85);
+        }
+
+        // === 顯示結果 ===
+        function showResult(key, percent) {
+            currentResultKey = key;
+            currentMatchPercent = percent;
+            const data = resultsData[key];
+            const screenResult = screens.result;
+
+            screenResult.classList.remove('result-pork', 'result-shrimp');
+            screenResult.classList.add(data.className);
+
+            document.getElementById('result-badge').textContent = data.badge;
+            document.getElementById('result-visual').innerHTML = data.svg;
+            document.getElementById('result-title').textContent = data.title;
+            document.getElementById('result-en').textContent = data.en;
+            document.getElementById('result-desc').textContent = data.desc;
+            document.getElementById('match-percent').textContent = percent + '%';
+
+            const matchFill = document.getElementById('match-fill');
+            matchFill.style.width = '0%';
+
+            showScreen('result');
+
+            setTimeout(() => {
+                matchFill.style.width = percent + '%';
+            }, 150);
+
+            launchConfetti(key === 'pork' ? '#D96B27' : '#E89B00');
+        }
+
+        // === 複製結果 ===
+        function copyResult() {
+            const title = resultsData[currentResultKey].title;
+            const text = `我剛測出今天的命定水餃是【${title}】🥟！我要來一包！`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製結果！快傳給老闆下單吧');
+            } catch (err) {
+                showToast('複製失敗，請手動截圖分享喔');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // === 送出表單至 Google 試算表 (避開 CORS 錯誤) ===
+        async function submitToGoogleSheet(event) {
+            event.preventDefault();
+
+            const btnSubmit = document.getElementById('btn-submit-form');
+            const nameInput = document.getElementById('user-name').value.trim();
+            const contactInput = document.getElementById('user-contact').value.trim();
+            const noteInput = document.getElementById('user-note').value.trim();
+
+            if (!nameInput || !contactInput) {
+                showToast('請填寫稱呼與聯絡方式喔！');
+                return;
+            }
+
+            if (GAS_WEB_APP_URL.includes("請替換為您的部署ID")) {
+                showToast('請先在程式碼中填入您的 GAS 部署網址！');
+                return;
+            }
+
+            // 準備要寫入的資料物件（鍵名需與 GAS 端對應）
+            const payload = {
+                name: nameInput,
+                contact: contactInput,
+                flavor: resultsData[currentResultKey].title,
+                matchRate: currentMatchPercent + '%',
+                note: noteInput
+            };
+
+            // 按鈕進入載入狀態
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = '<span>⏳</span> 資料傳送中...';
+
+            try {
+                // 關鍵：使用 Content-Type: text/plain;charset=utf-8 可避開瀏覽器的 CORS OPTIONS 預檢請求
+                const response = await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    showToast('✅ 登記成功！已寫入 Google 試算表');
+                    document.getElementById('order-form').reset();
+                } else {
+                    showToast('❌ 寫入失敗：' + (result.message || '未知錯誤'));
+                }
+            } catch (error) {
+                console.error('送出失敗：', error);
+                showToast('❌ 網路或連線錯誤，請稍後再試');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = '<span>🚀</span> 送出登記至試算表';
+            }
+        }
+
+        // === 事件綁定 ===
+        document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
+        document.getElementById('btn-start-slot').addEventListener('click', () => {
+            slotWindow.innerHTML = '<span>🥟 準備開抽 🦐</span>';
+            showScreen('slot');
+        });
+        document.getElementById('btn-spin-now').addEventListener('click', startSlot);
+        document.getElementById('btn-back-home').addEventListener('click', () => showScreen('start'));
+        document.getElementById('btn-restart').addEventListener('click', () => showScreen('start'));
+        document.getElementById('btn-share').addEventListener('click', copyResult);
+        document.getElementById('order-form').addEventListener('submit', submitToGoogleSheet);
+    </script>
+</body>
+</html>
